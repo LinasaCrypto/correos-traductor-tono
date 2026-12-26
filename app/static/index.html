@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traductor y tono de correos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/estilos.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="cabecera">
+      <h1>Traductor y tono de correos</h1>
+      <p>Escribe tu borrador, elige para quién es y cómo debe sonar.</p>
+    </header>
+    <p id="aviso" class="aviso" hidden>Modo demo: solo agrega saludo y despedida, sin traducir. Agrega tu clave en <code>.env</code> para usar la IA real.</p>
+    <main class="columnas">
+      <section class="panel">
+        <form id="formulario">
+          <div class="campo">
+            <label for="borrador">Tu borrador</label>
+            <textarea id="borrador" name="borrador" rows="8" minlength="10" maxlength="10000" required placeholder="Pega el correo o escribe las ideas"></textarea>
+          </div>
+          <div class="pareja campo">
+            <div>
+              <label for="idioma">Idioma final</label>
+              <select id="idioma" name="idioma">
+                <option value="original">El mismo</option><option value="espanol">Español</option><option value="ingles">Inglés</option><option value="portugues">Portugués</option><option value="frances">Francés</option><option value="italiano">Italiano</option><option value="aleman">Alemán</option>
+              </select>
+            </div>
+            <div>
+              <label for="tono">Tono</label>
+              <select id="tono" name="tono">
+                <option value="formal">Formal</option><option value="cordial" selected>Cordial</option><option value="directo">Directo</option><option value="persuasivo">Persuasivo</option><option value="conciliador">Conciliador</option>
+              </select>
+            </div>
+          </div>
+          <div class="pareja campo">
+            <div>
+              <label for="audiencia">Para</label>
+              <select id="audiencia" name="audiencia">
+                <option value="cliente">Cliente</option><option value="jefatura">Jefatura</option><option value="equipo">Equipo</option><option value="reclutador">Reclutador</option><option value="proveedor">Proveedor</option>
+              </select>
+            </div>
+            <div>
+              <label for="extension">Extensión</label>
+              <select id="extension" name="extension">
+                <option value="similar">Similar</option><option value="corta">Más corta</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="objetivo">Qué quieres lograr (opcional)</label>
+            <input id="objetivo" name="objetivo" maxlength="300" placeholder="Que acepten mover la reunión">
+          </div>
+          <button id="enviar" class="principal">Adaptar correo</button>
+          <p id="error" class="error" role="alert"></p>
+        </form>
+        <details id="prompt">
+          <summary>Ver el prompt que recibe la IA</summary>
+          <div></div>
+        </details>
+      </section>
+      <section id="resultado" class="panel" aria-live="polite">
+        <p id="vacio" class="suave">Aquí aparecerá el correo listo para enviar.</p>
+        <article id="correo" hidden>
+          <p class="suave">Asunto</p>
+          <h2 id="asunto"></h2>
+          <p id="cuerpo"></p>
+          <div class="acciones">
+            <button id="copiar" class="secundario" type="button">Copiar correo</button>
+            <a id="abrir" class="boton">Abrir en mi correo</a>
+          </div>
+          <div id="bloque-revisar"><h3>Revisa antes de enviar</h3><ul id="por-revisar"></ul></div>
+          <div id="bloque-cambios"><h3>Qué cambió</h3><ul id="cambios"></ul></div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
